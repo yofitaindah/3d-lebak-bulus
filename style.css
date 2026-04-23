@@ -1,0 +1,816 @@
+/* ================================================================
+   3D WebGIS Kota Tua — style.css
+   Layout: DCOZ-inspired (left sidebar + fullscreen scene + toolbar)
+================================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  color: #1f2937;
+  background: #f3f4f6;
+}
+
+/* ── App shell: sidebar + main side by side ── */
+#app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ================================================================
+   LEFT SIDEBAR
+================================================================ */
+#sidebar {
+  width: 280px;
+  min-width: 280px;
+  height: 100%;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 10;
+  transition: width 0.25s cubic-bezier(0.4,0,0.2,1),
+              min-width 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+#sidebar.collapsed {
+  width: 0;
+  min-width: 0;
+  border-right: none;
+}
+
+/* Sidebar header */
+#sidebar-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #0057A8;
+  flex-shrink: 0;
+}
+
+#logo-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#logo-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+#logo-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+#logo-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 1px;
+}
+
+/* Search */
+#search-section {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+#search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f9fafb;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 8px;
+  height: 34px;
+}
+
+#search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 12px;
+  color: #374151;
+}
+
+#search-input::placeholder { color: #9ca3af; }
+
+#search-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  transition: color 0.15s;
+}
+#search-btn:hover { color: #0057A8; }
+
+/* Tab bar */
+#tab-bar {
+  display: flex;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.tab {
+  flex: 1;
+  padding: 9px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tab:hover { color: #374151; }
+
+.tab.active {
+  color: #0057A8;
+  border-bottom-color: #0057A8;
+}
+
+/* Tab panels */
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.tab-panel.active { display: flex; }
+
+.group-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+/* Layer items */
+#layerlist-container {
+  margin-bottom: 4px;
+}
+
+.layer-item {
+  margin-bottom: 2px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.toggle-row:hover { background: #f3f4f6; }
+
+.toggle-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.layer-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.layer-name {
+  font-size: 12px;
+  color: #374151;
+}
+
+/* Toggle switch */
+.tog {
+  width: 30px;
+  height: 17px;
+  border-radius: 9px;
+  background: #d1d5db;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.tog.on { background: #0057A8; }
+
+.tog-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: left 0.2s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.tog.on .tog-knob { left: 15px; }
+
+/* Basemap grid */
+.basemap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.bm-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 6px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fafafa;
+  cursor: pointer;
+  font-size: 11px;
+  color: #6b7280;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.bm-btn:hover {
+  border-color: #93c5fd;
+  color: #374151;
+  background: #eff6ff;
+}
+
+.bm-btn.active {
+  border-color: #0057A8;
+  color: #0057A8;
+  background: #eff6ff;
+  font-weight: 600;
+}
+
+.bm-swatch {
+  width: 44px;
+  height: 30px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.bm-satellite { background: linear-gradient(135deg, #2d5016 0%, #4a7c2f 30%, #3d6b25 60%, #1e3a0e 100%); }
+.bm-streets   { background: linear-gradient(135deg, #f5f0eb 0%, #e8ddd0 40%, #d4c8b8 100%); }
+.bm-topo      { background: linear-gradient(135deg, #c8e6a0 0%, #a0c870 40%, #78a050 100%); }
+.bm-dark      { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%); }
+
+/* Legend tab */
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 2px;
+  font-size: 12px;
+  color: #374151;
+}
+
+.legend-sw {
+  width: 16px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.grad-bar-wrap { margin-top: 4px; }
+
+.grad-bar {
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #cfe2f3, #4a86c8, #1a4a8c, #0c2461);
+  margin-bottom: 4px;
+}
+
+.grad-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #9ca3af;
+}
+
+/* Tools tab */
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 6px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fafafa;
+  cursor: pointer;
+  font-size: 11px;
+  color: #374151;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.tool-btn:hover {
+  border-color: #0057A8;
+  background: #eff6ff;
+  color: #0057A8;
+}
+
+.tool-btn.active {
+  border-color: #0057A8;
+  background: #dbeafe;
+  color: #0057A8;
+  font-weight: 600;
+}
+
+.tool-panel {
+  margin-top: 12px;
+  padding: 10px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.tool-panel.hidden { display: none; }
+
+.tool-panel-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+/* ArcGIS LayerList override */
+#layerlist-container .esri-layer-list {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+#layerlist-container .esri-layer-list__item {
+  background: transparent !important;
+  border-bottom: none !important;
+}
+
+#layerlist-container .esri-layer-list__item-label {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  color: #374151 !important;
+  padding: 6px 10px !important;
+}
+
+#layerlist-container .esri-layer-list__item:hover {
+  background: #f3f4f6 !important;
+  border-radius: 6px;
+}
+
+/* Scrollbar */
+.tab-panel::-webkit-scrollbar { width: 4px; }
+.tab-panel::-webkit-scrollbar-track { background: transparent; }
+.tab-panel::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 2px; }
+
+/* ================================================================
+   MAIN CONTENT
+================================================================ */
+#main-content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP TOOLBAR */
+#top-toolbar {
+  height: 44px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  flex-shrink: 0;
+  z-index: 5;
+  gap: 12px;
+}
+
+#toolbar-left, #toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#btn-toggle-sidebar {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #6b7280;
+  transition: background 0.15s, color 0.15s;
+}
+
+#btn-toggle-sidebar:hover { background: #e5e7eb; color: #374151; }
+
+#toolbar-center {
+  flex: 1;
+  text-align: center;
+}
+
+#scene-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+#coord-display {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  color: #6b7280;
+  min-width: 148px;
+}
+
+.tb-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #6b7280;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tb-btn:hover { background: #e5e7eb; color: #374151; }
+
+/* SCENE VIEW */
+#scene-view {
+  flex: 1;
+  width: 100%;
+}
+
+/* Hide default ArcGIS widgets we replace */
+.esri-zoom,
+.esri-navigation-toggle,
+.esri-component.esri-attribution {
+  display: none !important;
+}
+
+/* STATUS BAR */
+#status-bar {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: #6b7280;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+#status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d1d5db;
+  flex-shrink: 0;
+}
+
+#status-dot.loading {
+  background: #f59e0b;
+  animation: blink 0.9s ease-in-out infinite;
+}
+
+#status-dot.ready  { background: #22c55e; }
+#status-dot.error  { background: #ef4444; }
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+/* NAV HINT */
+#nav-hint {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 20;
+  background: rgba(255,255,255,0.88);
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: #9ca3af;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+/* FEATURE POPUP */
+#feature-popup {
+  position: absolute;
+  bottom: 52px;
+  right: 16px;
+  z-index: 30;
+  width: 270px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  overflow: hidden;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+#feature-popup.popup-hidden {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+#feature-popup.popup-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+#popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #0057A8;
+}
+
+#popup-layer-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.8);
+}
+
+#btn-close-popup {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+#btn-close-popup:hover { color: #ffffff; }
+
+#popup-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+  padding: 10px 12px 4px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+#popup-body {
+  padding: 8px 12px 12px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.popup-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 4px 0;
+  border-bottom: 1px solid #f3f4f6;
+  gap: 8px;
+}
+
+.popup-row:last-child { border-bottom: none; }
+
+.popup-key {
+  font-size: 11px;
+  color: #9ca3af;
+  flex-shrink: 0;
+  max-width: 110px;
+}
+
+.popup-val {
+  font-size: 12px;
+  color: #374151;
+  text-align: right;
+  word-break: break-word;
+}
+
+.popup-val.accent { color: #0057A8; font-weight: 600; }
+
+/* ================================================================
+   LOADING OVERLAY
+================================================================ */
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s;
+}
+
+#loading-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+#spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #0057A8;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#loading-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+#loading-sub {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: -4px;
+}
+
+#loading-track {
+  width: 180px;
+  height: 3px;
+  background: #e5e7eb;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#loading-fill {
+  height: 100%;
+  width: 0%;
+  background: #0057A8;
+  border-radius: 2px;
+  transition: width 0.35s ease;
+}
+
+/* Error banner */
+#error-banner {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: none;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: #92400e;
+  max-width: 480px;
+  width: calc(100% - 40px);
+  text-align: center;
+}
+
+#error-banner a {
+  color: #0057A8;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ArcGIS popup hide (we use custom) */
+.esri-popup { display: none !important; }
+
+/* ================================================================
+   APP BANNER (warn / error / info)
+================================================================ */
+.banner {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  max-width: 500px;
+  width: calc(100% - 40px);
+  line-height: 1.5;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+.banner code {
+  background: rgba(0,0,0,0.08);
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+}
+
+.banner-close {
+  margin-left: auto;
+  cursor: pointer;
+  opacity: 0.6;
+  font-size: 13px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.banner-close:hover { opacity: 1; }
+
+.banner-warn {
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  color: #78350f;
+}
+
+.banner-error {
+  background: #fef2f2;
+  border: 1px solid #f87171;
+  color: #7f1d1d;
+}
+
+.banner-info {
+  background: #eff6ff;
+  border: 1px solid #60a5fa;
+  color: #1e3a5f;
+}
+
+/* popup empty state */
+.popup-empty {
+  font-size: 12px;
+  color: #9ca3af;
+  padding: 8px 0;
+  text-align: center;
+}

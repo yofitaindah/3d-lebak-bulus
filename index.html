@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D WebGIS — Lebak Bulus Jakarta</title>
+  <link rel="stylesheet" href="https://js.arcgis.com/4.29/esri/themes/light/main.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar">
+      <div id="sidebar-header">
+        <div id="logo-block">
+          <div id="logo-icon">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="6" fill="#0057A8"/>
+              <path d="M8 23L16 9L24 23H8Z" fill="white" opacity="0.9"/>
+              <rect x="13" y="19" width="6" height="4" fill="#0057A8"/>
+            </svg>
+          </div>
+          <div>
+            <p id="logo-title">Lebak Bulus</p>
+            <p id="logo-sub">3D WebGIS Jakarta Selatan</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div id="search-section">
+        <div id="search-wrap">
+          <svg id="search-icon" viewBox="0 0 16 16" fill="none" width="14" height="14">
+            <circle cx="6.5" cy="6.5" r="4.5" stroke="#9ca3af" stroke-width="1.5"/>
+            <path d="M10 10L14 14" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input type="text" id="search-input" placeholder="Cari alamat atau bangunan…" autocomplete="off" />
+          <button id="search-btn" title="Cari">
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
+              <path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div id="tab-bar">
+        <button class="tab active" data-tab="layers">Layers</button>
+        <button class="tab" data-tab="legend">Legend</button>
+        <button class="tab" data-tab="tools">Tools</button>
+      </div>
+
+      <!-- Tab Layers -->
+      <div id="tab-layers" class="tab-panel active">
+        <div class="group-label">Layer Kontrol</div>
+        <div id="layerlist-container"></div>
+
+        <div class="layer-item">
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <span class="layer-dot" style="background:#5B8DB8"></span>
+              <span class="layer-name">Bangunan 3D (I3S)</span>
+            </div>
+            <div class="tog on" data-layer="buildings"><div class="tog-knob"></div></div>
+          </div>
+        </div>
+        <div class="layer-item">
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <span class="layer-dot" style="background:#6BAD6B"></span>
+              <span class="layer-name">Ruang Terbuka Hijau</span>
+            </div>
+            <div class="tog on" data-layer="green"><div class="tog-knob"></div></div>
+          </div>
+        </div>
+        <div class="layer-item">
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <span class="layer-dot" style="background:#D4943A"></span>
+              <span class="layer-name">Kawasan Cagar Budaya</span>
+            </div>
+            <div class="tog on" data-layer="heritage"><div class="tog-knob"></div></div>
+          </div>
+        </div>
+        <div class="layer-item">
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <span class="layer-dot" style="background:#B55252"></span>
+              <span class="layer-name">Jaringan Jalan</span>
+            </div>
+            <div class="tog" data-layer="roads"><div class="tog-knob"></div></div>
+          </div>
+        </div>
+
+        <div class="group-label" style="margin-top:14px">Basemap</div>
+        <div class="basemap-grid">
+          <button class="bm-btn active" data-bm="satellite">
+            <div class="bm-swatch bm-satellite"></div>
+            <span>Satellite</span>
+          </button>
+          <button class="bm-btn" data-bm="streets-navigation-vector">
+            <div class="bm-swatch bm-streets"></div>
+            <span>Streets</span>
+          </button>
+          <button class="bm-btn" data-bm="topo-vector">
+            <div class="bm-swatch bm-topo"></div>
+            <span>Topo</span>
+          </button>
+          <button class="bm-btn" data-bm="dark-gray-vector">
+            <div class="bm-swatch bm-dark"></div>
+            <span>Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Legend -->
+      <div id="tab-legend" class="tab-panel">
+        <div class="group-label">Kategori Bangunan</div>
+        <div class="legend-row"><span class="legend-sw" style="background:#5B8DB8"></span><span>Bangunan Bersejarah (&lt;1945)</span></div>
+        <div class="legend-row"><span class="legend-sw" style="background:#7DB87D"></span><span>Bangunan Kolonial Belanda</span></div>
+        <div class="legend-row"><span class="legend-sw" style="background:#D4943A"></span><span>Bangunan Modern (1945-2000)</span></div>
+        <div class="legend-row"><span class="legend-sw" style="background:#B55252"></span><span>Tidak Terklasifikasi</span></div>
+
+        <div class="group-label" style="margin-top:14px">Ketinggian (m)</div>
+        <div class="grad-bar-wrap">
+          <div class="grad-bar"></div>
+          <div class="grad-labels">
+            <span>0</span><span>15</span><span>30</span><span>45+</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Tools -->
+      <div id="tab-tools" class="tab-panel">
+        <div class="group-label">Navigasi</div>
+        <div class="tools-grid">
+          <button class="tool-btn" id="tool-home">
+            <svg viewBox="0 0 20 20" fill="none" width="18" height="18"><path d="M3 9.5L10 3L17 9.5V17H13V13H7V17H3V9.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span>Reset View</span>
+          </button>
+          <button class="tool-btn" id="tool-tilt-up">
+            <svg viewBox="0 0 20 20" fill="none" width="18" height="18"><path d="M10 4L10 16M4 10L10 4L16 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Tilt 2D</span>
+          </button>
+        </div>
+
+        <div class="group-label" style="margin-top:14px">Analisis</div>
+        <div class="tools-grid">
+          <button class="tool-btn" id="tool-shadow">
+            <svg viewBox="0 0 20 20" fill="none" width="18" height="18"><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 2V4M10 16V18M2 10H4M16 10H18M4.93 4.93L6.34 6.34M13.66 13.66L15.07 15.07M15.07 4.93L13.66 6.34M6.34 13.66L4.93 15.07" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Sun Study</span>
+          </button>
+          <button class="tool-btn" id="tool-measure">
+            <svg viewBox="0 0 20 20" fill="none" width="18" height="18"><path d="M3 17L17 3M3 17L7 13M17 3L13 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="17" r="1.5" fill="currentColor"/><circle cx="17" cy="3" r="1.5" fill="currentColor"/></svg>
+            <span>Ukur Jarak</span>
+          </button>
+        </div>
+
+        <div id="sun-panel" class="tool-panel hidden">
+          <p class="tool-panel-label">Posisi Matahari</p>
+          <div class="slider-row">
+            <span>06:00</span>
+            <input type="range" id="sun-slider" min="6" max="20" step="0.5" value="10" style="flex:1;margin:0 8px" />
+            <span>20:00</span>
+          </div>
+          <p id="sun-time" style="text-align:center;font-weight:500;margin-top:6px">10:00</p>
+        </div>
+
+        <div id="measure-panel" class="tool-panel hidden">
+          <p class="tool-panel-label">Pengukuran</p>
+          <p style="color:#6b7280;font-size:12px">Klik dua titik di peta untuk mengukur jarak.</p>
+          <p id="measure-result" style="font-weight:600;color:#0057A8;margin-top:8px"></p>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+
+      <!-- Top toolbar (like DCOZ) -->
+      <div id="top-toolbar">
+        <div id="toolbar-left">
+          <button id="btn-toggle-sidebar" title="Toggle sidebar">
+            <svg viewBox="0 0 20 20" fill="none" width="18" height="18"><path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div id="toolbar-center">
+          <span id="scene-label">Lebak Bulus, Jakarta Selatan &mdash; 3D Urban Scene</span>
+        </div>
+
+        <div id="toolbar-right">
+          <div id="coord-display">
+            <svg viewBox="0 0 14 14" fill="none" width="12" height="12" style="flex-shrink:0"><circle cx="7" cy="7" r="5.5" stroke="#9ca3af" stroke-width="1.3"/><path d="M7 1.5C7 1.5 5 4 5 7C5 10 7 12.5 7 12.5M7 1.5C7 1.5 9 4 9 7C9 10 7 12.5 7 12.5M1.5 7H12.5" stroke="#9ca3af" stroke-width="1.3"/></svg>
+            <span id="coord-text">–.–°, –.–°</span>
+          </div>
+          <button class="tb-btn" id="btn-fullscreen" title="Fullscreen">
+            <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M3 7V3H7M13 3H17V7M17 13V17H13M7 17H3V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scene View -->
+      <div id="scene-view"></div>
+
+      <!-- Floating feature popup -->
+      <div id="feature-popup" class="popup-hidden">
+        <div id="popup-header">
+          <span id="popup-layer-badge">Scene Layer</span>
+          <button id="btn-close-popup">
+            <svg viewBox="0 0 16 16" fill="none" width="12" height="12"><path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p id="popup-title">–</p>
+        <div id="popup-body"></div>
+      </div>
+
+      <!-- Status + coordinates (bottom left) -->
+      <div id="status-bar">
+        <span id="status-dot" class="loading"></span>
+        <span id="status-text">Memuat scene…</span>
+      </div>
+
+      <!-- Nav hint (bottom right) -->
+      <div id="nav-hint">Scroll · Drag · Klik kanan untuk tilt</div>
+
+    </main>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay">
+    <div id="loading-box">
+      <div id="spinner"></div>
+      <p id="loading-title">Kota Tua 3D WebGIS</p>
+      <p id="loading-sub">Memuat Scene Layer dari ArcGIS…</p>
+      <div id="loading-track"><div id="loading-fill"></div></div>
+    </div>
+  </div>
+
+  <script src="https://js.arcgis.com/4.29/"></script>
+<script src="app.js"></script>
+</body>
+</html>
